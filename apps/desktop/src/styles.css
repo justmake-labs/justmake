@@ -53,3 +53,29 @@
     outline-offset: 2px;
   }
 }
+
+@layer components {
+  .button {
+    @apply relative inline-flex h-9 items-center justify-center rounded-lg border border-divider bg-toolbar px-4 font-semibold select-none;
+
+    &:enabled:hover {
+      @apply bg-field;
+    }
+
+    &:enabled:active {
+      @apply bg-divider;
+    }
+
+    &:disabled:not([aria-busy="true"]) {
+      @apply opacity-50;
+    }
+
+    &[aria-busy="true"] {
+      @apply cursor-wait;
+    }
+  }
+
+  .icon-button {
+    @apply w-9 shrink-0 px-0;
+  }
+}
