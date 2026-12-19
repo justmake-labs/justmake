@@ -1,0 +1,28 @@
+{
+  "name": "justmake",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "prepare": "husky",
+    "desktop": "pnpm --filter @justmake/desktop",
+    "dev": "pnpm desktop dev",
+    "dev:web": "pnpm desktop dev:web",
+    "build": "pnpm desktop build",
+    "build:web": "pnpm desktop build:web",
+    "typecheck": "pnpm desktop typecheck",
+    "test": "pnpm desktop test && pnpm rust test --locked",
+    "rust": "pnpm --dir apps/desktop/src-tauri exec cargo",
+    "lint": "biome check . && pnpm rust clippy --locked --all-targets -- -D warnings",
+    "format": "biome check --write . && pnpm rust fmt",
+    "check": "pnpm typecheck && pnpm rust fmt --check && pnpm lint",
+    "clean": "pnpm desktop clean && pnpm rust clean"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0"
+  }
+}
