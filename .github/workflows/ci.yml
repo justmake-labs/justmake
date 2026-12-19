@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -17,8 +18,12 @@ env:
   CARGO_INCREMENTAL: "0"
 
 jobs:
-  frontend:
+  commits:
     runs-on: ubuntu-24.04
+    outputs:
+      frontend: ${{ steps.changes.outputs.frontend }}
+      rust: ${{ steps.changes.outputs.rust }}
+      desktop: ${{ steps.changes.outputs.desktop }}
     steps:
       - &checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,18 +37,32 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec biome ci .
-      - run: pnpm typecheck
-      - run: pnpm desktop test
-      - run: pnpm build:web
-
-  commits:
-    runs-on: ubuntu-24.04
-    steps:
-      - *checkout
-      - *pnpm
-      - *node
+      - name: Select checks
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          frontend=false rust=false desktop=false
+          if [[ "$GITHUB_REF" == refs/tags/* || "$BASE" =~ ^0+$ ]]; then
+            frontend=true rust=true desktop=true
+          else
+            range="$BASE..$HEAD"
+            if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+              range="$BASE...$HEAD"
+            fi
+            git diff --no-renames --name-only -z "$range" > "$RUNNER_TEMP/paths"
+            while IFS= read -r -d '' path; do
+              case "$path" in
+                *.md|*.mdx|docs/*) continue ;;
+                apps/desktop/src-tauri/src/*.rs) rust=true ;;
+                apps/desktop/src/*|packages/*/src/*) frontend=true ;;
+                *) frontend=true rust=true desktop=true; break ;;
+              esac
+            done < "$RUNNER_TEMP/paths"
+          fi
+          printf 'frontend=%s\nrust=%s\ndesktop=%s\n' "$frontend" "$rust" "$desktop" >> "$GITHUB_OUTPUT"
       - run: pnpm install --frozen-lockfile --filter justmake
       - name: Check commit messages
         env:
@@ -56,7 +75,23 @@ jobs:
             pnpm exec commitlint --from "$BASE" --to "$HEAD"
           fi
 
+  frontend:
+    needs: commits
+    if: needs.commits.outputs.frontend == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec biome ci .
+      - run: pnpm typecheck
+      - run: pnpm desktop test
+      - run: pnpm build:web
+
   rust:
+    needs: commits
+    if: needs.commits.outputs.rust == 'true'
     runs-on: ubuntu-24.04
     steps:
       - *checkout
@@ -81,6 +116,8 @@ jobs:
           cargo test --locked
 
   desktop:
+    needs: commits
+    if: needs.commits.outputs.desktop == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -93,4 +130,27 @@ jobs:
       - *pnpm
       - *node
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build --no-bundle -- --locked
+      - if: github.ref_type != 'tag'
+        run: pnpm build --no-bundle -- --locked
+      - if: github.ref_type == 'tag'
+        run: pnpm build -- --locked
+
+  ci:
+    name: CI
+    if: always()
+    needs: [commits, frontend, rust, desktop]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify selected checks
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: |
+          jq -e '
+            . as $jobs |
+            .commits.result == "success" and
+            all("frontend", "rust", "desktop";
+              $jobs[.].result == (
+                if $jobs.commits.outputs[.] == "false" then "skipped" else "success" end
+              )
+            )
+          ' <<< "$JOBS"
