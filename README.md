@@ -1,3 +1,3 @@
-<h3 align="center">JustMake</h3>
+![JustMake](.github/assets/justmake.png)
 
 <p align="center">The core of JustMake.</p>
