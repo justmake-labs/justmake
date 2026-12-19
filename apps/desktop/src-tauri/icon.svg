@@ -1,5 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <title>JustMake</title>
-  <rect x="64" y="64" width="896" height="896" rx="208" fill="#18181b"/>
-  <path fill="#fafafa" d="M296 262h432v330a216 216 0 0 1-432 0h144a72 72 0 0 0 144 0V406H296z"/>
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>JustMake</title>
+<g id="App icon">
+<rect width="128" height="128" rx="29.3333" fill="#F05642"/>
+<g id="Spark">
+<g id="Seven rays and dot" clip-path="url(#clip0_3_26)">
+<path id="Vector" d="M64 64H103.36M64 64V24.64M64 64L36.1686 36.1687M64 64H24.64M64 64L36.1686 91.8314M64 64V103.36M64 64L91.8314 91.8314" stroke-width="17.28" stroke-linecap="round" stroke="white"/>
+<path id="Vector_2" d="M93.76 44.8001C99.5921 44.8001 104.32 40.0722 104.32 34.2401C104.32 28.4079 99.5921 23.6801 93.76 23.6801C87.9279 23.6801 83.2 28.4079 83.2 34.2401C83.2 40.0722 87.9279 44.8001 93.76 44.8001Z" fill="white"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_3_26">
+<rect width="96" height="96" fill="white" transform="translate(16 16)"/>
+</clipPath>
+</defs>
 </svg>
