@@ -12,6 +12,7 @@ fn tray_icon(theme: tauri::Theme) -> tauri::image::Image<'static> {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             let builder = TrayIconBuilder::new().tooltip("JustMake");
 

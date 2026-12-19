@@ -9,3 +9,4 @@ tauri-build = { version = "=2.7.1", features = [] }
 
 [dependencies]
 tauri = { version = "=2.12.1", features = ["tray-icon"] }
+tauri-plugin-dialog = "=2.7.3"

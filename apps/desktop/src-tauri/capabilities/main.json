@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Allow the main window to open the native project picker.",
+  "windows": ["main"],
+  "permissions": ["dialog:allow-open"]
+}
