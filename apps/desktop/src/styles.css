@@ -1,1 +1,55 @@
 @import "tailwindcss" source("./");
+
+@theme static {
+  --color-titlebar: #f7f8fa;
+  --color-panel: #f7f8fa;
+  --color-workspace: #e5e7eb;
+  --color-field: #ebedf1;
+  --color-toolbar: #ffffff;
+  --color-divider: #d9dce3;
+  --color-foreground: #16181d;
+  --color-muted: #5c616c;
+  --color-accent: #f05642;
+  --color-focus: #cb3928;
+
+  --spacing: 0.25rem;
+
+  --font-sans: Manrope, system-ui, sans-serif;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-body: 0.8125rem;
+  --text-body--line-height: 1.125rem;
+  --text-heading: 0.875rem;
+  --text-heading--line-height: 1.25rem;
+  --text-heading--font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-titlebar: #0a0a0a;
+    --color-panel: #171717;
+    --color-workspace: #1e1e1e;
+    --color-field: #262626;
+    --color-toolbar: #323232;
+    --color-divider: #414141;
+    --color-foreground: #f0f0f0;
+    --color-muted: #acacac;
+    --color-accent: #ff8874;
+    --color-focus: #ff8874;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-workspace text-body font-medium text-foreground;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
