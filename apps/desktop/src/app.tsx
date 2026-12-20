@@ -31,18 +31,18 @@ export function App() {
         <Button
           aria-current={!settings ? 'page' : undefined}
           onClick={() => setSettings(false)}
-          className="min-w-0 justify-start border-transparent bg-transparent aria-[current=page]:bg-divider"
+          className="min-w-0 justify-start border-transparent bg-transparent enabled:hover:bg-field aria-[current=page]:bg-divider"
         >
-          <Icon name="spark" className="text-accent" />
+          <Icon name="spark" className={settings ? '' : 'text-accent'} />
           <span className="truncate">Home</span>
         </Button>
         <Button
           ref={settingsButton}
           aria-current={settings ? 'page' : undefined}
           onClick={() => setSettings(true)}
-          className="min-w-0 justify-start border-transparent bg-transparent aria-[current=page]:bg-divider sm:mt-auto"
+          className="min-w-0 justify-start border-transparent bg-transparent enabled:hover:bg-field aria-[current=page]:bg-divider sm:mt-auto"
         >
-          <Icon name="settings" />
+          <Icon name="settings" className={settings ? 'text-accent' : ''} />
           <span className="truncate">Settings</span>
         </Button>
       </nav>

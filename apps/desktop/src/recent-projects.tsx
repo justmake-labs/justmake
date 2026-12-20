@@ -19,7 +19,7 @@ export function RecentProjects({
             onClick={() => onOpen(project)}
             className="flex items-center gap-3 w-full rounded-lg px-3 py-4 text-left hover:bg-field [overflow-wrap:anywhere]"
           >
-            <Icon name="folder" className="text-muted" />
+            <Icon name="folder" />
             <span className="min-w-0">
               <span className="block font-semibold">{project.name}</span>
               <span className="text-caption text-muted">{project.path}</span>

@@ -11,7 +11,7 @@ export function Icon({ name, className = '' }: { name: keyof typeof icons; class
   return (
     <span
       aria-hidden="true"
-      className={`inline-block size-5 shrink-0 bg-current ${className}`}
+      className={`icon inline-block size-5 shrink-0 bg-current ${className}`}
       style={{ mask: `url("${icons[name]}") center / contain no-repeat` }}
     />
   )

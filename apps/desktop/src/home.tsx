@@ -54,7 +54,7 @@ export function Home({ onOpen }: { onOpen: (project: Project) => void }) {
           loading={picking}
           onClick={pickFolder}
         >
-          <Icon name="folder" />
+          <Icon name="folder" className="text-black" />
           Open project folder
         </Button>
         {failed && (

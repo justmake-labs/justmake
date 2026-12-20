@@ -17,7 +17,7 @@ export function Settings({ onBack }: { onBack: () => void }) {
             type="button"
             key={item}
             aria-current={section === item ? 'page' : undefined}
-            className="rounded-md px-3 py-2 text-muted hover:bg-field aria-current:bg-field aria-current:text-foreground"
+            className="rounded-md px-3 py-2 text-muted hover:bg-field hover:text-foreground aria-[current=page]:bg-divider aria-[current=page]:text-foreground"
             onClick={() => setSection(item)}
           >
             {item}

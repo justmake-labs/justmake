@@ -52,9 +52,30 @@
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button {
+      transition:
+        background-color 150ms ease-out,
+        color 150ms ease-out,
+        scale 80ms ease-out;
+    }
+
+    button:enabled:active {
+      scale: 0.97;
+    }
+
+    button .icon {
+      transition: color 150ms ease-out;
+    }
+  }
 }
 
 @layer components {
+  button:enabled:hover .icon {
+    color: var(--color-focus);
+  }
+
   .button {
     @apply relative inline-flex h-9 items-center justify-center rounded-lg border border-divider bg-toolbar px-4 font-semibold select-none;
 
