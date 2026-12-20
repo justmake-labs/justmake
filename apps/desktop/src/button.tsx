@@ -20,7 +20,9 @@ export function Button({
       aria-busy={loading || undefined}
       className={`button ${className}`.trim()}
     >
-      <span className={loading ? 'opacity-0' : undefined}>{children}</span>
+      <span className={`flex min-w-0 items-center gap-2 ${loading ? 'opacity-0' : ''}`.trim()}>
+        {children}
+      </span>
       {loading && (
         <span
           aria-hidden="true"

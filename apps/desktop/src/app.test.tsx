@@ -5,7 +5,8 @@ import { Settings } from './settings'
 
 test('first launch identifies Home and offers local work without an account', () => {
   const html = renderToStaticMarkup(<App />)
-  expect(html).toMatch(/aria-current="page"[^>]*><span>Home/)
+  expect(html).toMatch(/aria-current="page"[^>]*>.*?Home<\/span>/)
+  expect(html).toContain('aria-hidden="true"')
   expect(html).toContain('Settings')
   expect(html).toContain('No recent projects')
 })

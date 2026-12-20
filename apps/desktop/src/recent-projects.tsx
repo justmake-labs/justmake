@@ -1,3 +1,4 @@
+import { Icon } from './icon'
 import type { Project } from './projects'
 
 export function RecentProjects({
@@ -16,10 +17,13 @@ export function RecentProjects({
           <button
             type="button"
             onClick={() => onOpen(project)}
-            className="block w-full rounded-lg px-3 py-4 text-left hover:bg-field [overflow-wrap:anywhere]"
+            className="flex items-center gap-3 w-full rounded-lg px-3 py-4 text-left hover:bg-field [overflow-wrap:anywhere]"
           >
-            <span className="block font-semibold">{project.name}</span>
-            <span className="text-caption text-muted">{project.path}</span>
+            <Icon name="folder" className="text-muted" />
+            <span className="min-w-0">
+              <span className="block font-semibold">{project.name}</span>
+              <span className="text-caption text-muted">{project.path}</span>
+            </span>
           </button>
         </li>
       ))}

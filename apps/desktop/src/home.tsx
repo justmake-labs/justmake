@@ -1,6 +1,7 @@
 import { invoke } from '@tauri-apps/api/core'
 import { useRef, useState } from 'react'
 import { Button } from './button'
+import { Icon } from './icon'
 import { type Project, readProjects, remember } from './projects'
 import { RecentProjects } from './recent-projects'
 
@@ -53,6 +54,7 @@ export function Home({ onOpen }: { onOpen: (project: Project) => void }) {
           loading={picking}
           onClick={pickFolder}
         >
+          <Icon name="folder" />
           Open project folder
         </Button>
         {failed && (

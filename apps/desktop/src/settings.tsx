@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import { Button } from './button'
+import { Icon } from './icon'
 
 export function Settings({ onBack }: { onBack: () => void }) {
   const [section, setSection] = useState('Application')
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <Button onClick={onBack}>← Back</Button>
+      <Button onClick={onBack}>
+        <Icon name="chevron" className="rotate-180" />
+        Back
+      </Button>
       <h1 className="text-2xl font-semibold">Settings</h1>
       <nav aria-label="Settings" className="flex flex-wrap gap-2 border-b border-divider pb-3">
         {['Application', 'Account'].map((item) => (

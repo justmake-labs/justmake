@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Button } from './button'
 import { Editor } from './editor'
 import { Home } from './home'
+import { Icon } from './icon'
 import type { Project } from './projects'
 import { Settings } from './settings'
 
@@ -30,17 +31,19 @@ export function App() {
         <Button
           aria-current={!settings ? 'page' : undefined}
           onClick={() => setSettings(false)}
-          className="min-w-0 justify-start border-transparent bg-transparent aria-current:bg-divider [&>span]:truncate"
+          className="min-w-0 justify-start border-transparent bg-transparent aria-[current=page]:bg-divider"
         >
-          Home
+          <Icon name="spark" className="text-accent" />
+          <span className="truncate">Home</span>
         </Button>
         <Button
           ref={settingsButton}
           aria-current={settings ? 'page' : undefined}
           onClick={() => setSettings(true)}
-          className="min-w-0 justify-start border-transparent bg-transparent aria-current:bg-divider sm:mt-auto [&>span]:truncate"
+          className="min-w-0 justify-start border-transparent bg-transparent aria-[current=page]:bg-divider sm:mt-auto"
         >
-          Settings
+          <Icon name="settings" />
+          <span className="truncate">Settings</span>
         </Button>
       </nav>
       <main
